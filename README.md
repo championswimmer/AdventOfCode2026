@@ -30,7 +30,7 @@ Paste your input into `day-NN/input.txt` and commit it along with the solutions.
 ## Puzzle text
 
 Read each puzzle at `https://adventofcode.com/2026/day/N`. Local copies in
-`day-NN/question.txt` are git-ignored, because the text is copyrighted.
+`day-NN/question-part1.txt` are git-ignored, because the text is copyrighted.
 
 ## Layout
 

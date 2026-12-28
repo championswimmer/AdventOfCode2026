@@ -4,4 +4,4 @@ target/
 __pycache__/
 
 # Puzzle text is copyrighted, keep it local: https://adventofcode.com/about
-day-*/question.txt
+day-*/question-part*.txt
