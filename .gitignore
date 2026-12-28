@@ -2,6 +2,3 @@ target/
 .idea/
 .vscode/
 __pycache__/
-
-# Puzzle inputs are not redistributable: https://adventofcode.com/about
-day-*/input.txt

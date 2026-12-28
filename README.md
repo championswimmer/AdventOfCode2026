@@ -25,9 +25,7 @@ No extra script runners or packages are needed: Node runs TypeScript directly
 
 ## Puzzle inputs
 
-Paste your input into `day-NN/input.txt`. These files are git-ignored, because
-Advent of Code [asks people not to share them](https://adventofcode.com/about).
-After a fresh clone, create the file again before running that day.
+Paste your input into `day-NN/input.txt` and commit it along with the solutions.
 
 ## Layout
 
