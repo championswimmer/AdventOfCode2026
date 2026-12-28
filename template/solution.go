@@ -1,7 +1,7 @@
 package main
 
 import (
-	cio "commons"
+	cio "aoc/commons"
 	"fmt"
 )
 
