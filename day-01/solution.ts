@@ -1,7 +1,25 @@
 import { readLines } from "../commons/io.ts";
 
 function part1(lines: string[]): number {
-  return 0;
+  const counts = {};
+  lines.forEach(line => {
+    const num = line;
+    // console.log(num)
+    if (!counts[num]) {
+      counts[num] = 1
+    } else {
+      counts[num]++
+    }
+    // console.log(counts)
+  })
+  let countArr = [];
+  for (let num in counts) {
+    countArr.push([Number(num), counts[num]])
+  }
+  countArr = countArr.sort((a,b) => b[1] - a[1])
+  console.log(countArr)
+
+  return countArr[0][0] * countArr[1][0] * countArr[2][0];
 }
 
 function part2(lines: string[]): number {
