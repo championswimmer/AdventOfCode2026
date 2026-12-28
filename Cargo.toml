@@ -1,0 +1,13 @@
+[package]
+name = "advent_of_code_2026"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+commons = { path = "commons" }
+
+# One [[bin]] per day, appended by new-day.sh
+
+[[bin]]
+name = "day01"
+path = "day-01/solution.rs"
