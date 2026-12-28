@@ -27,6 +27,11 @@ No extra script runners or packages are needed: Node runs TypeScript directly
 
 Paste your input into `day-NN/input.txt` and commit it along with the solutions.
 
+## Puzzle text
+
+Read each puzzle at `https://adventofcode.com/2026/day/N`. Local copies in
+`day-NN/question.txt` are git-ignored, because the text is copyrighted.
+
 ## Layout
 
 - `commons/` - `readLines` helper for each language

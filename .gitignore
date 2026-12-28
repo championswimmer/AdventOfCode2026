@@ -2,3 +2,6 @@ target/
 .idea/
 .vscode/
 __pycache__/
+
+# Puzzle text is copyrighted, keep it local: https://adventofcode.com/about
+day-*/question.txt
