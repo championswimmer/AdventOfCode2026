@@ -1,0 +1,39 @@
+Day 10, Part 1: Moving tokens to target cells
+
+Input
+Several separate grid maps, separated by blank lines. Each map uses these characters:
+
+#   wall
+.   open cell
+@   a token's starting cell (it is an open cell)
+S   a target cell
+
+Each map has as many targets as tokens.
+
+Example of the format (two maps):
+#######
+#@..S.#
+#@###S#
+#.....#
+#######
+
+#####
+#@.S#
+#####
+
+Task
+Solve each map on its own.
+
+One move takes one token one cell up, down, left or right.
+- Only one token moves per move. You choose which one, in any order, as often as you like.
+- A token cannot enter a wall.
+- Two tokens can never be in the same cell.
+- Target cells are otherwise ordinary open cells. A token may pass through a target, stop there, or leave it again.
+
+The goal is to have every token on a target at the same time, one token per target. Any token may end on any target.
+Find the smallest total number of moves (summed over all tokens) that reaches this goal.
+
+Then multiply together the smallest totals of all the maps.
+
+Output
+One integer: the product over all maps of each map's minimum number of moves. (Multiply the minimums. Do not add them.)

@@ -1,0 +1,31 @@
+Day 11, Part 1: Running a one-variable program
+
+Input
+Each line is one instruction. There is one variable, called acc. An instruction has one of two forms:
+
+acc = acc + X     the new value is the old value plus X
+acc = X - acc     the new value is X minus the old value
+
+Either form may end with one condition:
+
+... if acc < Y    run the instruction only if acc is strictly less than Y
+... if acc > Y    run the instruction only if acc is strictly greater than Y
+
+X and Y are integers and may be negative (for example: acc = acc + -986).
+The condition is checked against the value of acc before the instruction. If it is false, the instruction does nothing.
+
+Example of the format:
+acc = acc + 5
+acc = 100 - acc if acc > 2000
+acc = acc + -7 if acc < 0
+
+Task
+Set acc to 2026. Run every line once, in order from top to bottom. There are no jumps or loops.
+
+The numbers can be much larger than 32 bits.
+
+Small worked example
+The example above: 2026 becomes 2031, then -1931, then -1938.
+
+Output
+One integer: the value of acc after the last line.

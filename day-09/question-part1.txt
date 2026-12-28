@@ -1,0 +1,59 @@
+Day 9, Part 1: Weighted score of a partly repaired wiring grid
+
+Input
+A rectangular grid of characters, one row per line. Each character is one cell:
+
+#   blocked cell. It holds no wire piece and nothing connects to it.
+.   a wire piece whose shape is unknown. It is one of the six shapes below.
+|   connects up and down
+-   connects left and right
+F   connects down and right
+7   connects down and left
+L   connects up and right
+J   connects up and left
+
+Example of the format:
+F..7
+L-.J
+
+Task
+Every cell that is not # holds exactly one of the six shapes. So every wire piece connects in exactly two directions.
+
+Connections must match between neighbours. A piece connects toward a neighbour if, and only if, that neighbour is a piece that connects back. So no piece may connect to a # cell or point off the edge of the grid.
+
+Which unknown cells count as "known"
+This is defined by a strictly local rule. Follow it exactly.
+- Give every . cell all six shapes as candidates. A printed shape cell has only its own shape. A # cell, or a place off the grid, connects to nothing.
+- Remove a candidate from a cell if, on at least one of its four sides, it cannot agree with the neighbour on that side:
+  - the candidate connects toward that side, but no remaining candidate of the neighbour connects back (this includes a # neighbour or the grid edge), or
+  - the candidate does not connect toward that side, but every remaining candidate of the neighbour connects toward this cell.
+- Repeat until no more candidates can be removed.
+- A . cell is known if exactly one candidate remains. Otherwise it stays unknown.
+
+Do not use wider reasoning. For example, do not decide a cell because other choices would make it impossible to complete the whole grid. Some cells may be forced by such reasoning, but they still count as unknown.
+
+Scoring
+Only printed shape cells and known . cells are scored. # cells and unknown cells add nothing.
+
+Cell score = base value * position factor
+
+Base values:
+|  2
+-  3
+F  5
+7  7
+L  11
+J  13
+
+Position factor = 1 + row + 1000 * column
+Row is counted from 0 at the top. Column is counted from 0 at the left.
+
+Small worked example
+In the example above all the unknown cells are known, and each of them is a -:
+F--7
+L--J
+Scores, top row: 5, 3003, 6003, 21007. Bottom row: 22, 3006, 6006, 39026.
+Total: 78078
+
+Output
+One integer: the sum of the scores of all printed and known pieces.

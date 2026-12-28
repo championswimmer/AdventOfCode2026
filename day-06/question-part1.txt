@@ -1,0 +1,36 @@
+Day 6, Part 1: Centre node of a square grid
+
+Input
+Each line has the form
+A-B,C,D
+This means node A is connected to node B, to node C and to node D. There is at least one number after the dash.
+
+- Numbers are node IDs. They need not be consecutive.
+- Connections go both ways. 1-2 means the same as 2-1.
+- A line says nothing about connections between the nodes listed after the dash.
+- The lines are in no useful order. A node's connections may be spread over several lines.
+
+Example of the format:
+8-17,31
+4-10,17,31
+6-17,25,12
+2-10,17,25
+12-8
+
+Task
+The nodes form a square grid. Two nodes are connected exactly when they are next to each other horizontally or vertically. There are no diagonal or extra connections, and the input lists all of the grid's connections.
+
+The grid has an odd number of nodes on each side, so one node is exactly in the middle.
+Find the ID of that middle node.
+
+Small worked example
+The example above describes this 3 by 3 grid (or a rotation or mirror image of it):
+
+10  4 31
+ 2 17  8
+25  6 12
+
+The middle node is 17.
+
+Output
+One integer: the ID of the middle node.

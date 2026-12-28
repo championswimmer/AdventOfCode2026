@@ -1,0 +1,29 @@
+Day 5, Part 1: Values reachable with a set of operations
+
+Input
+One line with a list of operations. Each operation is written in square brackets, and they are separated by spaces.
+
+Example of the format:
+[7] [*3] [oct]
+
+Task
+You have a current value. It is a non-negative integer and it starts at 0.
+Each step, you apply any one operation from the list. You may use the same operation more than once, in any order.
+
+The operations are (A and B stand for numbers):
+- [A]     Write the digits of A after the digits of the current value. If the current value is 0, the value becomes A.
+- [*A]    Multiply the value by A.
+- [/A]    Divide the value by A and round down.
+- [A->B]  In the decimal writing of the value, replace every occurrence of A with B. All occurrences are replaced at once. This also applies to the value 0 (for example, [0->8] turns 0 into 8).
+- [oct]   Write the value in base 8. Then read those digits as a normal decimal number. That is the new value.
+- [bksp]  Delete the last (rightmost) decimal digit. A one-digit value becomes 0.
+
+Find every value you can have after applying at most 3 operations, starting from 0.
+- This includes the values after 0, 1, 2 and 3 operations. So 0 itself is included.
+- Count each distinct value only once, however many ways there are to make it.
+
+Small worked example
+With the operations [7] [*3] [oct] and at most 2 steps (the real task allows 3), the reachable values are 0, 7, 21 and 77. Their sum is 105.
+
+Output
+One integer: the sum of all distinct reachable values (at most 3 operations).

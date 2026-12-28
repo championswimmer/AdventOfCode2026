@@ -1,0 +1,29 @@
+Day 4, Part 1: Shortest repeating pattern lengths
+
+Input
+Each line is a separate string. It is made of the letters r, o, y, g, b, v and the character ?.
+
+Example of the format:
+yy?y
+ro?o
+???
+
+Task
+A ? is an unknown character. It may be replaced by any of the six letters. Each ? is chosen independently.
+
+For each string, find the smallest length p (at least 1) of a pattern made of letters, such that:
+- you write the pattern again and again,
+- you cut the result to exactly the length of the string (the last copy may be cut partway), and
+- the result matches the string at every position that is not a ?.
+
+The pattern always starts at the first character of the string.
+Each line is solved on its own. A string made only of ? has p = 1.
+
+Small worked example
+yy?y needs p = 1 (pattern y).
+ro?o needs p = 2 (pattern ro).
+??? needs p = 1.
+Sum: 4
+
+Output
+One integer: the sum of p over all lines.

@@ -1,0 +1,33 @@
+Day 7, Part 1: Working out point coordinates
+
+Input
+Each line describes one named point on a 2D plane. Names are made of capital letters. A line has one of three forms:
+
+- X is at 40,95
+  X has x = 40 and y = 95.
+- Y is -3,+5 from X
+  Y = X moved by -3 in x and +5 in y. Offsets always carry a sign, + or -.
+- Z is between X and Y
+  Z is the exact midpoint of X and Y: average the two x values and average the two y values.
+
+The lines are in any order. A line may refer to a point that is described later.
+
+Example of the format:
+SHOVEL is -2,+1 from R
+R is between P and Q
+P is at 10,20
+Q is +4,-6 from P
+
+Task
+Find the coordinates of the point named SHOVEL.
+
+- Every line is a true statement.
+- There are many lines that have nothing to do with SHOVEL.
+- Some names appear at the start of more than one line, some points are referred to but never described, and some unrelated points cannot be determined. None of this stops you from finding SHOVEL.
+- In the given input, SHOVEL and every point it depends on (directly or indirectly) has exactly one line of its own, and all of their coordinates are whole numbers.
+
+Small worked example
+In the example above: Q = (14,14), R = (12,17), so SHOVEL = (10,18).
+
+Output
+The coordinates of SHOVEL, written as x,y

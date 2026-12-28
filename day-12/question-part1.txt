@@ -1,0 +1,56 @@
+Day 12, Part 1: Shortest path in a nested grid map
+
+Input
+A list of tile types. Each type has a one-character name. Names are case-sensitive, so a and A are different types.
+
+Each type is given as a header line followed by two square grids, with blank lines between the parts:
+
+Room "X":
+
+<expansion grid: N rows of N type names>
+
+<wall layout: N rows of N characters, each # or .>
+
+In a wall layout, # is a wall and . is open floor. Each of its four outer edges has exactly one open cell, in the middle of that edge. These are the only places where a tile can connect to the tile next to it.
+
+N is the same for all grids. (N is 19 in the given input.)
+
+Example of the format (N = 3):
+Room "T":
+
+TaT
+aTa
+TaT
+
+#.#
+...
+#.#
+
+Room "a":
+
+aaa
+aTa
+aaa
+
+#.#
+...
+#.#
+
+Task
+Build the map as follows.
+1. Start with the expansion grid of type T. It is an N by N grid of type names.
+2. Expand it 8 times. In one expansion, every name in the current grid is replaced, all at the same time, by the whole expansion grid of that type. Each side of the grid becomes N times longer.
+3. After the 8 expansions, replace every name by that type's wall layout. Each side becomes N times longer once more.
+
+The final map is therefore N^10 cells on each side.
+
+On the final map you move one cell at a time: up, down, left or right. You can only stand on . cells. You cannot leave the map. Moving from one tile into a neighbouring tile works like any other move: both cells must be . cells.
+
+You may start on any . cell in the leftmost column and finish on any . cell in the rightmost column.
+Find the smallest number of moves needed. Standing on the start cell counts as 0 moves.
+
+Small worked example
+In the example above, if you did no expansions at all (skip step 2), the map would be 9 by 9 and the answer would be 8. The real task uses 8 expansions.
+
+Output
+One integer: the minimum number of moves. It may not fit in 32 bits.

@@ -1,0 +1,36 @@
+Day 8, Part 1: Substring of a growing string
+
+Input
+Three lines:
+
+Seed: <lowercase letters>
+Password start: <integer>
+Password length: <integer>
+
+Example of the format:
+Seed: xyz
+Password start: 8
+Password length: 4
+
+Task
+Start with a string equal to the seed. Then apply steps N = 1, 2, 3, ... in order.
+
+In step N:
+1. Take the N consecutive characters of the current string that begin at position N. Positions are counted from 1, so these are positions N to 2N-1.
+2. Reverse those N characters.
+3. Add the reversed characters to the end of the string.
+
+The original characters stay where they are. Each step works on the string produced by the step before it.
+
+Continue until the string is long enough. The answer is the piece of the string that starts at position "Password start" (counted from 1) and has "Password length" characters.
+
+Small worked example
+Seed xyz:
+after step 1: xyzx
+after step 2: xyzxzy
+after step 3: xyzxzyzxz
+after step 4: xyzxzyzxzzyzx
+With start 8 and length 4, the answer is xzzy.
+
+Output
+A string of lowercase letters, "Password length" characters long.

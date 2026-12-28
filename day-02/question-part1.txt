@@ -1,0 +1,28 @@
+Day 2, Part 1: Distance travelled on a repeating letter cycle
+
+Input
+One line of letters. Each letter is one instruction. The possible letters are r, o, y, g, b, v. (A letter may happen not to occur in your input.)
+
+Example of the format:
+yyr
+
+Task
+There is an endless one-way track of positions. Each position is labelled with a letter. The labels repeat in this fixed order:
+
+r o y g b v r o y g b v r o y g b v ...
+
+You start on the first position, which is an r.
+Read the instructions from left to right. For each instruction, move forward to the nearest position ahead of you that has that letter.
+- You always move at least one step. You can never stay where you are or move backward.
+- If the instruction is the letter you are already on, you move 6 steps to its next occurrence.
+- Each instruction starts from where the previous one ended.
+
+The distance of one move is the number of steps moved (moving to the very next position is 1).
+
+Small worked example
+Instructions: yyr
+r to y is 2 steps. y to the next y is 6 steps. y to the next r is 4 steps.
+Result: 12
+
+Output
+One integer: the total distance moved over all instructions.

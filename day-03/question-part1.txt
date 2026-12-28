@@ -1,0 +1,24 @@
+Day 3, Part 1: Counting squares in a grid
+
+Input
+A rectangular grid of characters, one row per line.
+- # is a marked cell.
+- . is an empty cell.
+
+Example of the format:
+#.#
+.##
+#.#
+
+Task
+Count the squares whose four corners are all marked cells.
+- The sides of a square must be horizontal and vertical. Tilted squares do not count.
+- All four sides have the same length k, where k is 1 or more. The four corners are (row, col), (row, col+k), (row+k, col) and (row+k, col+k).
+- Only the four corners matter. Cells on the edges or inside the square can be anything.
+- Every different set of four corners counts once. Squares may overlap, sit inside each other, or share corners.
+
+Small worked example
+In the 3 by 3 grid above there is exactly 1 such square (the one using the four outer corners).
+
+Output
+One integer: the number of squares.

@@ -1,0 +1,26 @@
+Day 1, Part 1: Product of the most frequent numbers
+
+Input
+Each line holds one positive integer. The same integer can appear on many lines.
+
+Example of the format:
+12
+7
+30
+12
+7
+
+Task
+Count how many times each distinct integer appears in the whole list.
+Pick the three distinct integers with the highest counts.
+Multiply these three integers together. Multiply the integers themselves, not their counts. Use each of them once.
+
+In the given input there is no tie for third place, so the choice of three is unique.
+
+Small worked example
+List: 12, 7, 12, 30, 7, 12, 5, 30, 7, 12, 30, 99, 7
+12 appears 4 times, 7 appears 4 times and 30 appears 3 times. All others appear once.
+Result: 12 * 7 * 30 = 2520
+
+Output
+One integer: the product of the three most frequent integers.
