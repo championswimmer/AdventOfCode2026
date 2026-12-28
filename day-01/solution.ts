@@ -1,6 +1,6 @@
 import { readLines } from "../commons/io.ts";
 
-function part1(lines: string[]): number {
+function linesToCounts(lines: string[]): Array<[number, number]> {
   const counts = {};
   lines.forEach(line => {
     const num = line;
@@ -17,13 +17,21 @@ function part1(lines: string[]): number {
     countArr.push([Number(num), counts[num]])
   }
   countArr = countArr.sort((a,b) => b[1] - a[1])
-  console.log(countArr)
+  // console.log(countArr)
+  return countArr
+}
+
+function part1(lines: string[]): number {
+  const countArr = linesToCounts(lines)
 
   return countArr[0][0] * countArr[1][0] * countArr[2][0];
 }
 
 function part2(lines: string[]): number {
-  return 0;
+  const countArr = linesToCounts(lines)
+  const n = countArr.length
+
+  return countArr[n-1][0] * countArr[n-2][0] * countArr[n-3][0];
 }
 
 const lines = readLines("day-01/input.txt");
