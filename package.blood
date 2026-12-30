@@ -1,0 +1,4 @@
+Package {
+    name: "advent_of_code_2026"
+    toolchain: "0.0.26"
+}

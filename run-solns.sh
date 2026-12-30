@@ -1,6 +1,9 @@
 #!/usr/bin/env sh
-# Run one day's solution: ./run-solns.sh <go|ts|kt|rs|py|all> <day>
+# Run one day's solution: ./run-solns.sh <go|ts|kt|rs|py|bl|all> <day>
 cd "$(dirname "$0")" || exit 1
+
+# Blood installs to ~/.blood/bin and does not add itself to PATH
+command -v blood >/dev/null 2>&1 || PATH="$HOME/.blood/bin:$PATH"
 
 solve() {
   case $1 in
@@ -9,8 +12,9 @@ solve() {
     kt | kotlin)     set -- kotlin kotlinc -script "day-$2/solution.main.kts" ;;
     rs | rust)       set -- rust cargo run --quiet --bin "day$2" ;;
     py | python)     set -- python python3 "day-$2/solution.py" ;;
+    bl | blood)      set -- blood blood run "day$2.main" ;;
     *)
-      echo "Unknown language: $1 (use go, ts, kt, rs, py or all)" >&2
+      echo "Unknown language: $1 (use go, ts, kt, rs, py, bl or all)" >&2
       return 1
       ;;
   esac
@@ -24,7 +28,7 @@ LANGUAGE=$1
 DAY=$2
 
 if [ -z "$LANGUAGE" ]; then
-  echo "Which language? (go, ts, kt, rs, py, all) "
+  echo "Which language? (go, ts, kt, rs, py, bl, all) "
   read -r LANGUAGE
 fi
 
@@ -50,7 +54,7 @@ fi
 
 if [ "$LANGUAGE" = all ]; then
   status=0
-  for language in go ts kt rs py; do
+  for language in go ts kt rs py bl; do
     solve "$language" "$DAY" || status=1
   done
   exit $status

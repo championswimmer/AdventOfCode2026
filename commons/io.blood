@@ -1,0 +1,7 @@
+namespace commons
+
+/// Read a file as lines, without the trailing newline (an empty file has no lines).
+pub fn read_lines(path: str) -> Vec<str> needs { std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let text = std.sys.Fs.read_text(path)?
+    if text.len() == 0 { Vec.new<str>() } else { text.lines() }
+}

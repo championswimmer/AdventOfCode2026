@@ -1,0 +1,17 @@
+namespace day07
+
+fn part1(lines: Vec<str>) -> i64 {
+    0
+}
+
+fn part2(lines: Vec<str>) -> i64 {
+    0
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let lines = commons.read_lines("day-07/input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(lines)}\n")?
+        std.sys.Stdio.write_out("Part 2: ${part2(lines)}\n")?
+    }
+}
