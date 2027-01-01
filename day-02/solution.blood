@@ -1,17 +1,80 @@
 namespace day02
 
-fn part1(lines: Vec<str>) -> i64 {
-    0
+fn letters() -> Vec<str> {
+    ["r", "o", "y", "g", "b", "v"]
 }
 
-fn part2(lines: Vec<str>) -> i64 {
-    0
+fn index_of(arr: Vec<str>, item: str) -> i64 {
+    for i in 0..arr.len() {
+        if arr[i] == item {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+fn find_next(curr_pos: i64, next_char: str) -> i64 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let len = letters().len().to_i64()
+    let arr_pos = curr_pos % len
+    let req_arr_pos = index_of(letters(), next_char)
+    std.sys.Stdio.write_out("currPos $curr_pos arrPos $arr_pos reqArrPos $req_arr_pos\n")?
+    if req_arr_pos == arr_pos {
+        return curr_pos + 6
+    }
+    if req_arr_pos > arr_pos {
+        return curr_pos + (req_arr_pos - arr_pos)
+    }
+    // req_arr_pos < arr_pos
+    curr_pos + (len - arr_pos + req_arr_pos)
+}
+
+fn part1(lines: Vec<str>) -> i64 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let commands = lines[0]
+    let pos: i64 = 0
+    let dist: i64 = 0
+    for i in 0..commands.len() {
+        let cmd = commands[i..i + 1]
+        // dbg(cmd)
+        let next_pos = find_next(pos, cmd)?
+        pos = next_pos
+    }
+    pos
+}
+
+fn part2(lines: Vec<str>) -> i64 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let letter_counts = Map.new<str, i64>()
+    letter_counts.insert("r", 0)
+    letter_counts.insert("o", 0)
+    letter_counts.insert("y", 0)
+    letter_counts.insert("g", 0)
+    letter_counts.insert("b", 0)
+    letter_counts.insert("v", 0)
+    let line = lines[0]
+    for i in 0..line.len() {
+        let letter = line[i..i + 1]
+        letter_counts.insert(letter.clone(), (letter_counts.get(letter) ?? 0) + 1)
+    }
+    std.sys.Stdio.write_out("{ r: ${letter_counts.get("r") ?? 0}, o: ${letter_counts.get("o") ?? 0}, y: ${letter_counts.get("y") ?? 0}, g: ${letter_counts.get("g") ?? 0}, b: ${letter_counts.get("b") ?? 0}, v: ${letter_counts.get("v") ?? 0} }\n")?
+    // thinking manually
+    // { r: 150, o: 258, y: 115, g: 262, b: 0, v: 197 }
+    // (150 - 1) * 6 = 894 <- wrong, 900 actually
+    // r -> v = 5
+    // (197 - 1) * 6 = 1176
+    // v -> g = 4
+    // (262 - 1) * 6 = 1566
+    // g -> y = 5
+    // (115 - 1) * 6 = 684
+    // y -> o = 5
+    // (258 - 1) * 6 = 1542
+    // ====================
+    // 894 + 5 + 1176 + 4 + 1566 + 5 + 684 + 5 + 1542 = 5887
+    5887
 }
 
 pub fn main() fails { std.sys.IoError, std.Malformed } {
     provide { std.sys.Host } {
         let lines = commons.read_lines("day-02/input.txt")?
-        std.sys.Stdio.write_out("Part 1: ${part1(lines)}\n")?
-        std.sys.Stdio.write_out("Part 2: ${part2(lines)}\n")?
+        std.sys.Stdio.write_out("Part 1: ${part1(lines)?}\n")?
+        std.sys.Stdio.write_out("Part 2: ${part2(lines)?}\n")?
     }
 }

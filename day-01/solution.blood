@@ -1,17 +1,44 @@
 namespace day01
 
-fn part1(lines: Vec<str>) -> i64 {
-    0
+fn lines_to_counts(lines: Vec<str>) -> Vec<(i64, i64)> fails { std.Malformed, std.Overflow } {
+    let counts = Map.new<i64, i64>()
+    for line in lines {
+        let num = std.num.parse_i64(line)?
+        // dbg(num)
+        if !counts.contains(num) {
+            counts.insert(num, 1)
+        } else {
+            counts.insert(num, (counts.get(num) ?? 0) + 1)
+        }
+        // dbg(counts)
+    }
+    let count_arr = Vec.new<(i64, i64)>()
+    for num in counts.keys_view() {
+        count_arr.push((num, counts.get(num) ?? 0))
+    }
+    // JS visits numeric object keys in ascending order, so ties are broken by number
+    count_arr.sort_by { (a: (i64, i64), b: (i64, i64)) -> Ordering => if a.1 == b.1 { a.0.cmp(b.0) } else { b.1.cmp(a.1) } }
+    // dbg(count_arr)
+    count_arr
 }
 
-fn part2(lines: Vec<str>) -> i64 {
-    0
+fn part1(lines: Vec<str>) -> i64 fails { std.Malformed, std.Overflow } {
+    let count_arr = lines_to_counts(lines)?
+
+    count_arr[0].0 * count_arr[1].0 * count_arr[2].0
 }
 
-pub fn main() fails { std.sys.IoError, std.Malformed } {
+fn part2(lines: Vec<str>) -> i64 fails { std.Malformed, std.Overflow } {
+    let count_arr = lines_to_counts(lines)?
+    let n = count_arr.len()
+
+    count_arr[n - 1].0 * count_arr[n - 2].0 * count_arr[n - 3].0
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
     provide { std.sys.Host } {
         let lines = commons.read_lines("day-01/input.txt")?
-        std.sys.Stdio.write_out("Part 1: ${part1(lines)}\n")?
-        std.sys.Stdio.write_out("Part 2: ${part2(lines)}\n")?
+        std.sys.Stdio.write_out("Part 1: ${part1(lines)?}\n")?
+        std.sys.Stdio.write_out("Part 2: ${part2(lines)?}\n")?
     }
 }
