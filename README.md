@@ -25,8 +25,8 @@ No extra script runners or packages are needed: Node runs TypeScript directly
 (type annotations are stripped, not type checked).
 
 Blood is not on Homebrew at a usable version (the tap is stuck at 0.0.19), so install it with
-`curl -fsSL https://blood-lang.org/install.sh | sh`. It lands in `~/.blood/bin`, which
-`run-solns.sh` falls back to when `blood` is not on your `PATH`. Blood is pre-alpha and
+`curl -fsSL https://blood-lang.org/install.sh | sh`. It lands in `~/.blood/bin`, which you
+need to add to your `PATH`; `run-solns.sh` just runs `blood` from there. Blood is pre-alpha and
 `package.blood` pins the toolchain to 0.0.26. All the days form one Blood package, so a
 compile error in any `solution.blood` stops `blood` runs of every day until it is fixed.
 
